@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="tab_title">AEGIS NEURAL SIEM v4.8 // SECURITY OPERATIONS CENTER</title>
+  <!-- Cyberpunk Glowing Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>🛡️</text></svg>">
+  <!-- Google Fonts for Cyberpunk Aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;600;800&family=Orbitron:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cyber-scanlines">
+
+  <!-- Fullscreen Lockdown Overlay -->
+  <div id="lockdown-overlay" class="lockdown-overlay hidden">
+    <div class="lockdown-grid"></div>
+    <div class="lockdown-content">
+      <div class="warning-symbol">⚠️</div>
+      <h1 class="glitch-text" data-text="EMERGENCY LOCKDOWN ACTIVE" data-i18n="lockdown_title">EMERGENCY LOCKDOWN ACTIVE</h1>
+      <p class="lockdown-subtext" data-i18n="lockdown_sub">CORE SYSTEM PARTITIONS IN ISOLATION // ALL ACTIVE SESSIONS TERMINATED // FIREWALL SHELLS AT 100%</p>
+      <div class="lockdown-timer"><span data-i18n="lockdown_duration">LOCKDOWN DURATION:</span> <span id="lockdown-clock">00:00:00</span></div>
+      <button id="btn-cancel-lockdown" class="btn cyber-btn-crimson" data-i18n="btn_cancel_lockdown">TERMINATE LOCKDOWN DECREE</button>
+    </div>
+  </div>
+
+  <!-- Audio Initial Activation Banner -->
+  <div id="audio-banner" class="audio-banner">
+    <div class="audio-banner-content">
+      <span class="pulse-emerald"></span>
+      <span class="banner-text" data-i18n="audio_banner">SOC AUDIOPHONIC COGNITION READY. CLICK TO INITIALIZE SYNTH AUDIBLE ENGAGEMENT.</span>
+      <button id="btn-enable-synth" class="btn btn-mini cyber-btn-emerald" data-i18n="btn_enable_audio">INITIALIZE SYSTEM AUDIO</button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="siem-viewport">
+    
+    <!-- Top Futuristic Header -->
+    <header class="soc-header">
+      <div class="header-left">
+        <div class="cyber-logo">
+          <div class="logo-box">👁️‍🗨️</div>
+          <div class="logo-text">
+            <h1><span data-i18n="app_title">AEGIS NEURAL SIEM</span> <span class="v-tag">v4.8</span></h1>
+            <p data-i18n="app_subtitle">AUTONOMOUS THREAT INTELLIGENCE & DETECTION MATRIX</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="header-center">
+        <div class="system-status-indicator">
+          <span class="heartbeat-pulse" id="status-pulse"></span>
+          <span class="status-label" id="status-label" data-i18n="status_nominal">SYSTEM STATE: NOMINAL</span>
+        </div>
+        <div class="threat-level-meter">
+          <span class="meter-label" data-i18n="threat_profile">GLOBAL THREAT PROFILE:</span>
+          <div class="threat-cells">
+            <span class="cell active green" data-level="1"></span>
+            <span class="cell active green" data-level="2"></span>
+            <span class="cell active amber" data-level="3"></span>
+            <span class="cell" data-level="4"></span>
+            <span class="cell" data-level="5"></span>
+          </div>
+          <span class="threat-text" id="threat-level-text" data-i18n="threat_elevated">ELEVATED (GUARD-3)</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Cyperpunk Sleek Language Selector -->
+        <div class="language-selector-node">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+        </div>
+        
+        <div class="clock-display">
+          <div class="clock-main" id="header-clock">11:44:05.123</div>
+          <div class="clock-sub"><span data-i18n="time_utc">UTC</span> <span id="clock-utc-diff">+05:00</span> // <span id="clock-date">2026.05.18</span></div>
+        </div>
+        
+        <div class="audio-control-node">
+          <button id="btn-toggle-sound" class="sound-status-icon muted" title="Toggle System Synthesis Audio">
+            <svg class="speaker-icon" viewBox="0 0 24 24">
+              <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zM3 9v6h4l5 5V4L7 9H3z" />
+            </svg>
+            <div class="mute-slash"></div>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Grid Dashboard Layout -->
+    <main class="soc-grid">
+      
+      <!-- TOP COLUMN: HUD METRICS CARDS -->
+      <section class="hud-metrics-row">
+        <!-- Metric Card 1: Total Events -->
+        <div class="metric-card cyan-glow" id="card-events">
+          <div class="card-bg-grid"></div>
+          <div class="metric-label" data-i18n="kpi_events">SEC EVENTS INGESTED // 24H</div>
+          <div class="metric-value-container">
+            <span class="metric-number odometer" id="metric-total-events">1,482,903</span>
+            <span class="metric-trend up">+184/s</span>
+          </div>
+          <div class="metric-visual">
+            <div class="mini-sparkline" id="sparkline-events"></div>
+          </div>
+          <div class="metric-footer"><span data-i18n="kpi_datarate">INBOUND DATARATE:</span> <span id="data-rate">43.8 MB/s</span></div>
+        </div>
+
+        <!-- Metric Card 2: Critical Alerts -->
+        <div class="metric-card crimson-glow alert-pulse" id="card-critical">
+          <div class="card-bg-grid"></div>
+          <div class="metric-label" data-i18n="kpi_alerts">CRITICAL ALERTS PENDING</div>
+          <div class="metric-value-container">
+            <span class="metric-number neon-text-crimson" id="metric-critical-alerts">14</span>
+            <span class="metric-alert-tag pulse-fast" data-i18n="kpi_urgent">URGENT</span>
+          </div>
+          <div class="metric-visual">
+            <div class="threat-velocity">
+              <div class="velocity-fill" id="critical-velocity-bar" style="width: 68%;"></div>
+            </div>
+          </div>
+          <div class="metric-footer" data-i18n="kpi_arcs_detected">UNRESOLVED THREAT ARCS DETECTED</div>
+        </div>
+
+        <!-- Metric Card 3: Active Intrusion Threats -->
+        <div class="metric-card amber-glow" id="card-threats">
+          <div class="card-bg-grid"></div>
+          <div class="metric-label" data-i18n="kpi_threats">ACTIVE INTRUSION THREATS</div>
+          <div class="metric-value-container">
+            <span class="metric-number neon-text-amber" id="metric-active-threats">3</span>
+            <span class="metric-status-code" data-i18n="kpi_attacks_active">ATTACKS ACTIVE</span>
+          </div>
+          <div class="metric-visual">
+            <div class="threat-sources">
+              <div class="source-dot pulse-amber"></div> IP: <span id="latest-attacker-ip" class="mono">185.220.101.4</span>
+            </div>
+          </div>
+          <div class="metric-footer" data-i18n="kpi_intel_level">INTELLIGENCE THREAT LEVEL INDEX: 84.1%</div>
+        </div>
+
+        <!-- Metric Card 4: System Security Posture -->
+        <div class="metric-card emerald-glow" id="card-posture">
+          <div class="card-bg-grid"></div>
+          <div class="metric-label" data-i18n="kpi_posture">SECURITY POSTURE INDEX</div>
+          <div class="metric-value-container">
+            <span class="metric-number neon-text-emerald" id="metric-security-posture">98.4%</span>
+            <span class="percentage-symbol">%</span>
+          </div>
+          <div class="metric-visual">
+            <div class="radial-posture-container">
+              <div class="posture-sub-bars">
+                <span class="bar-tag">FW</span><div class="micro-gauge"><div class="fill emerald" style="width: 100%;"></div></div>
+                <span class="bar-tag">IDS</span><div class="micro-gauge"><div class="fill emerald" style="width: 95%;"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="metric-footer" data-i18n="kpi_shields">SHIELDS CAPACITY // FULL NOMINAL CAPACITY</div>
+        </div>
+      </section>
+
+      <!-- MIDDLE COLUMN ROW: CONTROL PANEL, MAP ENGINE, DYNAMIC EVENT FEED -->
+      <section class="soc-operations-deck">
+        
+        <!-- Deck Block 1: Futuristic SOC Control Panel & SVGs -->
+        <article class="soc-panel control-panel-deck glass-card">
+          <div class="panel-header">
+            <h2 data-i18n="deck_cntrl_title">🛡️ CORE SECURITY OPERATIONS CONTROLS</h2>
+            <span class="tech-id">SOC.CNTRL.UNIT.88</span>
+          </div>
+          <div class="panel-body">
+            
+            <div class="control-section">
+              <h3 data-i18n="deck_command_modules">SYSTEM COMMAND MODULES</h3>
+              <div class="command-grid">
+                <button id="btn-simulate-attack" class="btn cyber-btn-crimson">
+                  <span class="btn-glitch-overlay"></span>
+                  <span class="btn-text" data-i18n="btn_attack">🔥 SIMULATE BRUTEATTACK</span>
+                </button>
+                <button id="btn-trigger-lockdown" class="btn cyber-btn-amber">
+                  <span class="btn-text" data-i18n="btn_lockdown">🚨 SYSTEM DECREE LOCKDOWN</span>
+                </button>
+                <button id="btn-clear-threats" class="btn cyber-btn-emerald">
+                  <span class="btn-text" data-i18n="btn_purge">🟢 PURGE RESOLVED VECTORS</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-section">
+              <h3 data-i18n="deck_shields">FIREWALL SHIELD SECTORS</h3>
+              <div class="firewall-grid">
+                <div class="shield-sector active">
+                  <div class="sector-header">
+                    <span class="sector-name">SECTOR-ALPHA (USA)</span>
+                    <span class="sector-status" data-i18n="sector_secure">100% SECURE</span>
+                  </div>
+                  <div class="sector-bar"><div class="fill" style="width: 100%;"></div></div>
+                </div>
+                <div class="shield-sector active">
+                  <div class="sector-header">
+                    <span class="sector-name">SECTOR-BRAVO (EU)</span>
+                    <span class="sector-status" data-i18n="sector_secure">100% SECURE</span>
+                  </div>
+                  <div class="sector-bar"><div class="fill" style="width: 100%;"></div></div>
+                </div>
+                <div class="shield-sector warning">
+                  <div class="sector-header">
+                    <span class="sector-name">SECTOR-CHARLIE (APAC)</span>
+                    <span class="sector-status-label pulse-amber" data-i18n="sector_mitigated">INTRUSIONS MITIGATED</span>
+                  </div>
+                  <div class="sector-bar"><div class="fill" style="width: 82%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SVG Glowing Radial Threat Index Chart -->
+            <div class="control-section chart-container">
+              <h3 data-i18n="deck_logistics">THREAT ATTACK VECTORS LOGISTICS</h3>
+              <div class="svg-radial-chart-wrapper">
+                <svg class="radial-svg" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" class="radial-base"></circle>
+                  <circle cx="50" cy="50" r="40" class="radial-progress critical" stroke-dasharray="251.2" stroke-dashoffset="190" id="radial-critical"></circle>
+                  <circle cx="50" cy="50" r="32" class="radial-progress warning" stroke-dasharray="201" stroke-dashoffset="120" id="radial-warning"></circle>
+                  <circle cx="50" cy="50" r="24" class="radial-progress normal" stroke-dasharray="150.7" stroke-dashoffset="30" id="radial-safe"></circle>
+                  <g class="chart-labels">
+                    <text x="50" y="47" class="radial-val critical">Crimson (SQLi)</text>
+                    <text x="50" y="55" class="radial-val warning">Amber (BruteForce)</text>
+                    <text x="50" y="63" class="radial-val safe">Green (Safe Session)</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            
+          </div>
+        </article>
+
+        <!-- Deck Block 2: Geographical Attack World Map -->
+        <article class="soc-panel map-deck glass-card">
+          <div class="panel-header">
+            <h2 data-i18n="deck_map_title">🌍 DYNAMIC CYBER ATTACK GEOGRAPHIC TARGET VECTORS</h2>
+            <div class="threat-level-ticker ticker-crimson">
+              <span class="alert-icon">⚠️</span>
+              <span id="map-live-alert" data-i18n="map_monitoring">MONITORING GEOGRAPHIC INTEL FEED // ALL PORTS LISTENING</span>
+            </div>
+          </div>
+          <div class="panel-body map-container-body">
+            
+            <!-- Custom HTML5 Map Canvas -->
+            <canvas id="attack-map-canvas"></canvas>
+
+            <!-- Map Vector Data Overlay -->
+            <div class="map-data-overlay" id="map-telemetry-box">
+              <div class="overlay-header">
+                <span class="glowing-square red"></span>
+                <h3 data-i18n="map_telemetry_title">TELEMETRY DECODER ACTIVE</h3>
+              </div>
+              <div class="overlay-row">
+                <span class="lbl">SRC_IP:</span>
+                <span class="val mono critical" id="telemetry-src-ip">103.201.88.12</span>
+              </div>
+              <div class="overlay-row">
+                <span class="lbl">ATTACKER:</span>
+                <span class="val" id="telemetry-location">Shenzhen, China</span>
+              </div>
+              <div class="overlay-row">
+                <span class="lbl">VICTIM_NODE:</span>
+                <span class="val" id="telemetry-target">Washington, USA [US_NODE_3]</span>
+              </div>
+              <div class="overlay-row">
+                <span class="lbl">VECTOR:</span>
+                <span class="val amber" id="telemetry-type">Exploit SSH Brute Force (Port 22)</span>
+              </div>
+              <div class="overlay-row">
+                <span class="lbl">LATENCY / SPEED:</span>
+                <span class="val mono cyan" id="telemetry-speed">210ms / 85.2 kbps</span>
+              </div>
+              <div class="overlay-row">
+                <span class="lbl">STATUS:</span>
+                <span class="val badge-pill critical" id="telemetry-status">DEFLECTED & BLACKLISTED</span>
+              </div>
+            </div>
+
+            <!-- Map Legend -->
+            <div class="map-legend">
+              <span class="legend-item" data-i18n="legend_targets"><span class="legend-dot green"></span>Target Nodes</span>
+              <span class="legend-item" data-i18n="legend_threats"><span class="legend-dot red"></span>Threat Center</span>
+              <span class="legend-item" data-i18n="legend_pings"><span class="legend-dot amber"></span>Suspicious Ping</span>
+              <span class="legend-item" data-i18n="legend_arcs"><span class="line-arc"></span>Attack Arc</span>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- Deck Block 3: Interactive Live Event Feed Terminal -->
+        <article class="soc-panel log-deck glass-card">
+          <div class="panel-header">
+            <h2 data-i18n="deck_logs_title">🖥️ LOG TERMINAL REAL-TIME INGESTION</h2>
+            <div class="panel-controls">
+              <input type="text" id="log-search" class="log-search-input" placeholder="Search logs (IP, Action, Severity)..." data-i18n-placeholder="search_placeholder">
+              <button id="btn-pause-logs" class="btn btn-mini cyber-btn-cyan" title="Freeze Terminal Scroll">
+                <span id="pause-icon">⏸️</span> <span id="pause-text" data-i18n="btn_pause_feed">PAUSE FEED</span>
+              </button>
+            </div>
+          </div>
+          <div class="panel-body log-feed-wrapper">
+            <!-- Filter Bar -->
+            <div class="log-filter-bar">
+              <button class="log-filter-btn active" data-filter="all" data-i18n="filter_all">ALL LOGS</button>
+              <button class="log-filter-btn border-crimson" data-filter="critical" data-i18n="filter_critical">CRITICAL</button>
+              <button class="log-filter-btn border-amber" data-filter="warning" data-i18n="filter_warning">WARNING</button>
+              <button class="log-filter-btn border-emerald" data-filter="info" data-i18n="filter_authorized">AUTHORIZED</button>
+            </div>
+            
+            <!-- Terminal Screen -->
+            <div class="terminal-logs-window" id="log-feed-container">
+              <!-- Logs dynamically generated here -->
+            </div>
+            <div class="terminal-footer">
+              <span data-i18n="logs_buffer">TERMINAL BUFFER: 500/500 LOGS PRINTED</span>
+              <span data-i18n="logs_scroll">SCROLL LOCK: ACTIVE</span>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- BOTTOM COLUMN ROW: SESSIONS ACCESS MATRIX & FAILED LOGIN HEATMAP -->
+      <section class="soc-analytical-row">
+        
+        <!-- Analytical Block 1: High Density Session Log Table -->
+        <article class="soc-panel table-deck glass-card">
+          <div class="panel-header">
+            <h2 data-i18n="deck_sessions_title">👥 USER CONCURRENT SYSTEM SESSIONS MATRIX</h2>
+            <span class="badge-pill emerald" data-i18n="badge_sessions_active">12 ACTIVE USER CHANNELS</span>
+          </div>
+          <div class="panel-body table-responsive">
+            <table class="session-table" id="session-log-table">
+              <thead>
+                <tr>
+                  <th data-i18n="table_admin">ADMIN USER</th>
+                  <th data-i18n="table_role">ROLE CLASSIFICATION</th>
+                  <th data-i18n="table_ip">IP LOCALIZATION</th>
+                  <th data-i18n="table_locale">LOCALE</th>
+                  <th data-i18n="table_login">LOGIN TIMESTAMP</th>
+                  <th data-i18n="table_duration">ACTIVE DURATION</th>
+                  <th data-i18n="table_security">CHANNEL SECURITY</th>
+                  <th data-i18n="table_action">DEFENSIVE TERMINAL ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="session-table-body">
+                <!-- Session logs injected here -->
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Analytical Block 2: Heatmap for failed logins -->
+        <article class="soc-panel heatmap-deck glass-card">
+          <div class="panel-header">
+            <h2 data-i18n="deck_heatmap_title">📈 BRUTE-FORCE CORRELATION & FAILED LOGIN HEATMAP</h2>
+            <span class="badge-pill crimson" data-i18n="badge_monitoring">MONITORING TARGET ACCOUNTS</span>
+          </div>
+          <div class="panel-body heatmap-flex-body">
+            
+            <div class="failed-login-heatmap-grid" id="heatmap-grid-element">
+              <!-- Grid created via JavaScript representing failed login intervals -->
+            </div>
+
+            <div class="heatmap-telemetry-sidebar">
+              <div class="heatmap-card-stats">
+                <div class="card-stat-label" data-i18n="heatmap_max_tries">MAX FAILED CONCURRENT TRIES</div>
+                <div class="card-stat-val crimson-text" id="stat-max-failed">42 Attempt/Hr</div>
+                <p>Target Account: <code class="crimson">root@core-mainframe</code></p>
+              </div>
+              <div class="card-stat-divider"></div>
+              <div class="heatmap-card-stats">
+                <div class="card-stat-label" data-i18n="heatmap_blacklists">FIREWALL BLACKLISTS AUTOMATED</div>
+                <div class="card-stat-val emerald-text" id="stat-blacklists">1,893 IPs</div>
+                <p>Autoblock Duration: 24 Hours</p>
+              </div>
+              
+              <!-- Mini SVG Bar Chart -->
+              <div class="mini-bar-chart-container">
+                <div class="bar-chart-title" data-i18n="heatmap_failed_hour">FAILED LOGINS BY HOUR (24H TRACK)</div>
+                <div class="svg-bar-chart-wrapper">
+                  <svg class="bar-chart-svg" viewBox="0 0 200 60" id="failed-logins-svg-chart">
+                    <!-- Bars populated dynamically via chart script -->
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- SOC Detail Inspection Drawer (Slide-out panel) -->
+    <aside class="detail-inspection-drawer hidden" id="detail-drawer">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <h3 data-i18n="drawer_title">👁️‍🗨️ DETAILED CYBERATTACK PACKET DECODER</h3>
+          <span class="drawer-subtitle" id="drawer-event-uuid">UUID: SEC-7592-AD821</span>
+        </div>
+        <button id="btn-close-drawer" class="btn-close">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawer-body-content">
+        <!-- Content dynamic -->
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="charts.js"></script>
+  <script src="map.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
